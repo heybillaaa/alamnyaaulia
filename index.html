@@ -761,8 +761,8 @@
       <!-- KARTU RESEPSI (Hanya Tampil Jika ?type=full) -->
       <div class="event-card hidden" id="resepsi-card">
         <div class="event-title">Resepsi</div>
-        <div class="event-date">Sabtu, 03 April 2027</div>
-        <div class="event-time">11.00 - 14.00 WIB</div>
+        <div class="event-date">Jumat, 02 April 2027</div>
+        <div class="event-time">16.00 - 20.00 WIB</div>
         <div class="event-place">
           <strong>OMAH LESMANA</strong><br />
           Jl. Lesmana No. 10, Jagakarsa,<br />
@@ -960,7 +960,7 @@
     const gcalResepsiUrl =
       'https://calendar.google.com/calendar/render?action=TEMPLATE' +
       '&text=' + encodeURIComponent('Resepsi Pernikahan Nur Alam & Aulia Nabila') +
-      '&dates=20270403T040000Z/20270403T070000Z' +
+      '&dates=20270402T090000Z/20270402T130000Z'2 +
       '&details=' + encodeURIComponent('Resepsi Pernikahan Nur Alam & Aulia Nabila') +
       '&location=' + encodeURIComponent('Omah Lesmana, Jagakarsa, Jakarta Selatan');
     document.getElementById('gcal-resepsi').href = gcalResepsiUrl;
@@ -978,9 +978,7 @@
 
     // 7. RSVP & Guestbook Local Storage + WhatsApp Integration
     let wishes = JSON.parse(localStorage.getItem('wedding_wishes')) || [
-      { name: "Bapak Mulyono", status: "Hadir", text: "Selamat menempuh hidup baru Alam & Aulia! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah. Aamiin." },
-      { name: "Ibu Ina", status: "Hadir", text: "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fii khair. Selamat berbahagia anak-anakku." },
-      { name: "Keluarga Besar Budi", status: "Ragu-ragu", text: "Selamat ya Alam dan Aulia! Semoga lancar seluruh rangkaian acaranya." }
+      { name: "Keluarga Besar Budi", status: "Hadir1", text: "Selamat ya Alam dan Aulia! Semoga lancar seluruh rangkaian acaranya." }
     ];
 
     function renderWishes() {
