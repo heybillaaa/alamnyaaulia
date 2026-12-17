@@ -360,6 +360,47 @@
       line-height: 1.5;
     }
 
+    /* Wedding Gift Cards */
+    .gift-intro {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .bank-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-top: 16px;
+      box-shadow: 0 8px 20px rgba(90, 11, 31, 0.05);
+    }
+
+    .bank-name {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--maroon-soft);
+      margin-bottom: 6px;
+    }
+
+    .bank-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--maroon-deep);
+      letter-spacing: 1px;
+    }
+
+    .bank-holder {
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      margin-top: 4px;
+      margin-bottom: 14px;
+    }
+
     .btn-group {
       display: flex;
       flex-wrap: wrap;
@@ -558,6 +599,33 @@
       </div>
     </section>
 
+    <!-- ==================== WEDDING GIFT ==================== -->
+    <section class="reveal" style="padding-top: 16px;">
+      <div class="sub-heading">Wedding Gift</div>
+      <div class="ornament-line"></div>
+      <p class="gift-intro">
+        Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat memberi kado secara cashless.
+      </p>
+
+      <div class="bank-card">
+        <div class="bank-name">Bank BCA</div>
+        <div class="bank-number">869-201-7969</div>
+        <div class="bank-holder">a.n. Nur Alam</div>
+        <button class="btn-outline" onclick="copyText('8692017969', this)">
+          📋 Salin No. Rekening
+        </button>
+      </div>
+
+      <div class="bank-card">
+        <div class="bank-name">Blu BCA Digital</div>
+        <div class="bank-number">0072-1106-7522</div>
+        <div class="bank-holder">a.n. Aulia Nabila</div>
+        <button class="btn-outline" onclick="copyText('007211067522', this)">
+          📋 Salin No. Rekening
+        </button>
+      </div>
+    </section>
+
     <!-- ==================== FOOTER ==================== -->
     <footer>
       <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p>
@@ -645,6 +713,17 @@
       '&details=' + encodeURIComponent('Akad Nikah Nur Alam & Aulia Nabila') +
       '&location=' + encodeURIComponent('KUA Setiabudi, Jakarta Selatan');
     document.getElementById('gcal-akad').href = gcalUrl;
+
+    // 6. Fungsi Salin Nomor Rekening
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ Berhasil Disalin!';
+        setTimeout(() => {
+          btn.innerHTML = original;
+        }, 2000);
+      });
+    }
   </script>
 </body>
 </html>
