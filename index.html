@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wedding of Alam &amp; Aulia</title>
+
+  <!-- Google Fonts: Romantic Serif + Clean Sans + Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #fbf8f3;
+      --bg-card: #ffffff;
+      --maroon-deep: #5a0b1f;
+      --maroon-main: #7a122c;
+      --maroon-soft: #a44157;
+      --text-dark: #2c1e21;
+      --text-muted: #6e5a5f;
+      --border-soft: #e8dbe0;
+      --gold-accent: #c59b6d;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #2c1118;
+      color: var(--text-dark);
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    /* Mobile-First Container */
+    .invitation-wrapper {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background-color: var(--bg-cream);
+      position: relative;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    /* ---------- COVER / OPENING OVERLAY ---------- */
+    #cover {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: radial-gradient(circle at top, #fdfaf5 0%, #f4ece3 100%);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 36px 24px;
+      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+    }
+
+    #cover.opened {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cover-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--maroon-soft);
+      margin-bottom: 12px;
+    }
+
+    .cover-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.4rem;
+      color: var(--maroon-deep);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      border: 1px solid var(--maroon-soft);
+      color: var(--maroon-main);
+      padding: 4px 16px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+
+    .guest-box {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 18px 28px;
+      margin-bottom: 28px;
+      width: 100%;
+      max-width: 320px;
+      box-shadow: 0 8px 24px rgba(90, 11, 31, 0.06);
+    }
+
+    .guest-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .guest-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--maroon-deep);
+    }
+
+    .guest-place {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .btn-open {
+      background-color: var(--maroon-deep);
+      color: #fff;
+      border: none;
+      padding: 13px 32px;
+      border-radius: 99px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(90, 11, 31, 0.25);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .btn-open:hover {
+      background-color: var(--maroon-main);
+      transform: translateY(-2px);
+    }
+
+    /* ---------- SECTIONS ---------- */
+    section {
+      padding: 52px 24px;
+      text-align: center;
+      position: relative;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ornament-line {
+      width: 60px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--maroon-soft), transparent);
+      margin: 14px auto;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding-top: 64px;
+      padding-bottom: 48px;
+      background: radial-gradient(circle at center top, #ffffff 0%, var(--bg-cream) 75%);
+    }
+
+    .sub-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--maroon-soft);
+      margin-bottom: 10px;
+    }
+
+    .hero-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.3rem;
+      color: var(--maroon-deep);
+      line-height: 1.15;
+      margin: 6px 0;
+    }
+
+    .hero-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      letter-spacing: 1.5px;
+      margin-top: 10px;
+    }
+
+    .hero-just-married {
+      display: inline-block;
+      margin-top: 18px;
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--maroon-main);
+      border-top: 1px solid var(--maroon-soft);
+      border-bottom: 1px solid var(--maroon-soft);
+      padding: 5px 14px;
+    }
+
+    /* Quote Section */
+    .quote-section {
+      background-color: var(--maroon-deep);
+      color: #fdf8f2;
+      padding: 46px 26px;
+    }
+
+    .arabic-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.35rem;
+      line-height: 2;
+      margin-bottom: 14px;
+      color: #f6e7d8;
+    }
+
+    .quote-translation {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #f0e3e6;
+    }
+
+    .quote-ref {
+      margin-top: 10px;
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold-accent);
+    }
+
+    /* Bride & Groom Section */
+    .couple-card {
+      margin-top: 22px;
+      padding: 24px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(90, 11, 31, 0.04);
+    }
+
+    .couple-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--maroon-deep);
+      letter-spacing: 1px;
+    }
+
+    .couple-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-top: 6px;
+    }
+
+    .ampersand {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.8rem;
+      color: var(--maroon-soft);
+      margin: 12px 0;
+    }
+
+    /* Countdown Section */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .count-box {
+      background: var(--maroon-deep);
+      color: #fff;
+      padding: 14px 6px;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(90, 11, 31, 0.15);
+    }
+
+    .count-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .count-label {
+      font-size: 0.68rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #f3d7de;
+      margin-top: 4px;
+    }
+
+    /* Event Cards */
+    .event-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-top: 4px solid var(--maroon-deep);
+      border-radius: 18px;
+      padding: 28px 20px;
+      margin-top: 22px;
+      box-shadow: 0 10px 28px rgba(90, 11, 31, 0.06);
+    }
+
+    .event-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.3rem;
+      color: var(--maroon-deep);
+      margin-bottom: 6px;
+    }
+
+    .event-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .event-time {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--maroon-main);
+      margin-top: 4px;
+    }
+
+    .event-place {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border: 1px solid var(--maroon-deep);
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--maroon-deep);
+      text-decoration: none;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--maroon-deep);
+      color: #fff;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--maroon-deep);
+      color: #f3e6e9;
+      text-align: center;
+      padding: 36px 24px 48px;
+    }
+
+    footer .footer-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.4rem;
+      color: #fff;
+      margin: 10px 0;
+    }
+
+    footer p {
+      font-size: 0.82rem;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    /* Hidden utility */
+    .hidden {
+      display: none !important;
+    }
+
+    /* Small Ribbon SVG Accent */
+    .ribbon-svg {
+      width: 110px;
+      margin: 6px auto 0;
+      display: block;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <div class="invitation-wrapper">
+
+    <!-- ==================== COVER OVERLAY ==================== -->
+    <div id="cover">
+      <div class="cover-tagline">we're getting married!</div>
+      <div class="cover-title">Alam &amp; Aulia</div>
+      <div class="cover-badge" id="cover-type-badge">Just Married</div>
+
+      <!-- Delicate Ribbon Heart SVG inspired by PDF -->
+      <svg class="ribbon-svg" viewBox="0 0 120 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 18 C 25 2, 45 26, 60 14 C 75 2, 95 26, 115 10" stroke="#7a122c" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="60" cy="14" r="3" fill="#7a122c"/>
+      </svg>
+
+      <div class="guest-box" style="margin-top: 24px;">
+        <div class="guest-label">Kepada Bapak/Ibu/Saudara/i:</div>
+        <div class="guest-name" id="guest-name">Tamu Undangan</div>
+        <div class="guest-place">di Tempat</div>
+      </div>
+
+      <button class="btn-open" onclick="openInvitation()">
+        <span>✉</span> Buka Undangan
+      </button>
+    </div>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero reveal">
+      <div class="sub-heading">- the wedding of -</div>
+      <div class="hero-names">Alam &amp; Aulia</div>
+      <div class="ornament-line"></div>
+      <div class="hero-date">Jumat, 02 April 2027</div>
+      <div class="hero-just-married">We're Getting Married</div>
+    </section>
+
+    <!-- ==================== QUOTE SECTION ==================== -->
+    <section class="quote-section reveal">
+      <div class="arabic-text">
+        وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
+      </div>
+      <p class="quote-translation">
+        "Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
+      </p>
+      <div class="quote-ref">— QS. Ar-Rum: 21 —</div>
+    </section>
+
+    <!-- ==================== BRIDE & GROOM ==================== -->
+    <section class="reveal">
+      <div class="sub-heading">Mempelai</div>
+      <div class="ornament-line"></div>
+
+      <div class="couple-card">
+        <div class="couple-name">NUR ALAM</div>
+        <div class="couple-desc">
+          Putra tunggal dari<br />
+          <strong>Alm. Bp. H. Tateng</strong> dan <strong>Ibu Hj. Siti</strong>
+        </div>
+      </div>
+
+      <div class="ampersand">&amp;</div>
+
+      <div class="couple-card">
+        <div class="couple-name">AULIA NABILA</div>
+        <div class="couple-desc">
+          Putri pertama dari<br />
+          <strong>Bp. Kurniawan</strong> dan <strong>Ibu Nurul</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== COUNTDOWN ==================== -->
+    <section class="reveal" style="padding-top: 16px;">
+      <div class="sub-heading">Menuju Hari Bahagia</div>
+      <div class="countdown-grid">
+        <div class="count-box">
+          <div class="count-num" id="days">00</div>
+          <div class="count-label">Hari</div>
+        </div>
+        <div class="count-box">
+          <div class="count-num" id="hours">00</div>
+          <div class="count-label">Jam</div>
+        </div>
+        <div class="count-box">
+          <div class="count-num" id="minutes">00</div>
+          <div class="count-label">Menit</div>
+        </div>
+        <div class="count-box">
+          <div class="count-num" id="seconds">00</div>
+          <div class="count-label">Detik</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EVENT DETAILS ==================== -->
+    <section class="reveal">
+      <div class="sub-heading">Rangkaian Acara</div>
+      <div class="ornament-line"></div>
+
+      <!-- KARTU AKAD (Selalu Tampil) -->
+      <div class="event-card">
+        <div class="event-title">Akad Nikah</div>
+        <div class="event-date">Jumat, 02 April 2027</div>
+        <div class="event-time">14.00 - 15.00 WIB</div>
+        <div class="event-place">
+          <strong>KUA SETIABUDI</strong><br />
+          Jakarta Selatan
+        </div>
+        <div class="btn-group">
+          <a class="btn-outline" href="https://maps.google.com/?q=KUA+Setiabudi+Jakarta+Selatan" target="_blank" rel="noopener">
+            📍 Buka Maps
+          </a>
+          <a class="btn-outline" id="gcal-akad" href="#" target="_blank" rel="noopener">
+            📅 Simpan Tanggal
+          </a>
+        </div>
+      </div>
+
+      <!-- KARTU RESEPSI (Hanya Tampil Jika ?type=full) -->
+      <div class="event-card hidden" id="resepsi-card">
+        <div class="event-title">Resepsi</div>
+        <div class="event-date" id="resepsi-date">Sabtu, 03 April 2027</div>
+        <div class="event-time" id="resepsi-time">11.00 - 14.00 WIB</div>
+        <div class="event-place" id="resepsi-place">
+          <strong>Lokasi Resepsi</strong><br />
+          (Silakan sesuaikan alamat di dalam skrip HTML)
+        </div>
+        <div class="btn-group">
+          <a class="btn-outline" href="https://maps.google.com/?q=Jakarta+Selatan" target="_blank" rel="noopener">
+            📍 Buka Maps
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+      <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p>
+      <div class="footer-names">Alam &amp; Aulia</div>
+      <p style="font-size: 0.72rem; opacity: 0.7; margin-top: 12px;">Terima kasih atas doa &amp; restunya</p>
+    </footer>
+
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // 1. Baca Parameter URL (?type=akad atau ?type=full & ?to=Nama+Tamu)
+    const params = new URLSearchParams(window.location.search);
+    const inviteType = (params.get('type') || 'full').toLowerCase();
+    const guestParam = params.get('to');
+
+    if (guestParam) {
+      document.getElementById('guest-name').textContent = guestParam.replace(/\+/g, ' ');
+    }
+
+    const resepsiCard = document.getElementById('resepsi-card');
+    const coverBadge = document.getElementById('cover-type-badge');
+
+    if (inviteType === 'full') {
+      resepsiCard.classList.remove('hidden');
+      coverBadge.textContent = 'Akad & Resepsi';
+    } else {
+      resepsiCard.classList.add('hidden');
+      coverBadge.textContent = 'Undangan Akad Nikah';
+    }
+
+    // 2. Fungsi Buka Undangan
+    function openInvitation() {
+      document.getElementById('cover').classList.add('opened');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      triggerReveal();
+    }
+
+    // 3. Animasi Scroll Reveal
+    function triggerReveal() {
+      const reveals = document.querySelectorAll('.reveal');
+      const windowHeight = window.innerHeight;
+      reveals.forEach((el) => {
+        const top = el.getBoundingClientRect().top;
+        if (top < windowHeight - 60) {
+          el.classList.add('visible');
+        }
+      });
+    }
+    window.addEventListener('scroll', triggerReveal);
+
+    // 4. Countdown Timer menuju Jumat, 02 April 2027 14:00 WIB
+    const targetDate = new Date('2027-04-02T14:00:00+07:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance < 0) {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
+      }
+
+      const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // 5. Link Google Calendar Otomatis (Akad Nikah)
+    const gcalUrl =
+      'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+      '&text=' + encodeURIComponent('Akad Nikah Nur Alam & Aulia Nabila') +
+      '&dates=20270402T070000Z/20270402T080000Z' +
+      '&details=' + encodeURIComponent('Akad Nikah Nur Alam & Aulia Nabila') +
+      '&location=' + encodeURIComponent('KUA Setiabudi, Jakarta Selatan');
+    document.getElementById('gcal-akad').href = gcalUrl;
+  </script>
+</body>
+</html>
