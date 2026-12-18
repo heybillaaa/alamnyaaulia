@@ -746,21 +746,34 @@
       <div class="ornament-line"></div>
 
       <div class="rsvp-box">
-        <script src="https://giscus.app/client.js"
-        data-repo="heybillaaa/alamnyaaulia"
-        data-repo-id="R_kgDOWW2fvg"
-        data-category="Announcements"
-        data-category-id="DIC_kwDOWW2fvs4DNwK3"
-        data-mapping="pathname"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="bottom"
-        data-theme="light"
-        data-lang="id"
-        crossorigin="anonymous"
-        async>
-</script>
+        <form id="rsvp-form" onsubmit="handleRSVP(event)">
+          <div class="form-group">
+            <label for="rsvp-name">Nama Anda</label>
+            <input type="text" id="rsvp-name" class="form-control" placeholder="Masukkan nama Anda" required />
+          </div>
+
+          <div class="form-group">
+            <label for="rsvp-attendance">Konfirmasi Kehadiran</label>
+            <select id="rsvp-attendance" class="form-select" required>
+              <option value="Hadir">Saya Akan Hadir</option>
+              <option value="Ragu-ragu">Masih Ragu-ragu</option>
+              <option value="Tidak Hadir">Berhalangan Hadir</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="rsvp-message">Ucapan &amp; Doa Restu</label>
+            <textarea id="rsvp-message" class="form-control" rows="3" placeholder="Tuliskan ucapan selamat &amp; doa untuk Alam &amp; Aulia..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">
+            ✨ Kirim Ucapan &amp; RSVP
+          </button>
+        </form>
+
+        <div class="wishes-container" id="wishes-list">
+          <!-- Ucapan tamu dimuat di sini -->
+        </div>
       </div>
     </section>
     <!-- ==================== WEDDING GIFT ==================== -->
@@ -922,6 +935,76 @@
         }, 2000);
       });
     }
+    
+    // RSVP & Guestbook Online (Google Sheets)
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxr8KE3bbFcwJEbIieKOQEYJTHIZYgxXGAh08hqnrYKMmuRzbqZhw7G853vaPw5Yk-NkA/exec';
+
+    async function loadWishes() {
+      const container = document.getElementById('wishes-list');
+      container.innerHTML = '<p style="text-align:center; font-size:0.82rem; color:#6e5a5f;">Memuat ucapan...</p>';
+
+      try {
+        const res = await fetch(SCRIPT_URL);
+        const wishes = await res.json();
+        container.innerHTML = '';
+
+        if (!wishes || wishes.length === 0) {
+          container.innerHTML = '<p style="text-align:center; font-size:0.82rem; color:#6e5a5f;">Belum ada ucapan. Jadilah yang pertama memberikan doa restu!</p>';
+          return;
+        }
+
+        wishes.slice().reverse().forEach(wish => {
+          const item = document.createElement('div');
+          item.className = 'wish-item';
+
+          let statusClass = 'status-hadir';
+          if (wish.status === 'Ragu-ragu') statusClass = 'status-ragu';
+          if (wish.status === 'Tidak Hadir') statusClass = 'status-absen';
+
+          item.innerHTML = `
+            <div class="wish-header">
+              <span class="wish-name">${wish.name}</span>
+              <span class="wish-status ${statusClass}">${wish.status}</span>
+            </div>
+            <div class="wish-text">${wish.text}</div>
+          `;
+          container.appendChild(item);
+        });
+      } catch (err) {
+        container.innerHTML = '<p style="text-align:center; font-size:0.82rem; color:#6e5a5f;">Gagal memuat ucapan.</p>';
+      }
+    }
+
+    async function handleRSVP(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.btn-submit');
+      const name = document.getElementById('rsvp-name').value;
+      const status = document.getElementById('rsvp-attendance').value;
+      const text = document.getElementById('rsvp-message').value;
+
+      btn.disabled = true;
+      btn.textContent = 'Mengirim...';
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ name, status, text })
+        });
+
+        document.getElementById('rsvp-message').value = '';
+        alert('Terima kasih atas konfirmasi dan doa restunya!');
+        setTimeout(loadWishes, 1200);
+      } catch (err) {
+        alert('Gagal mengirim ucapan, silakan coba lagi.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ Kirim Ucapan & RSVP';
+      }
+    }
+
+    loadWishes();
 </script>
 </body>
 </html>
